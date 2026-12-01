@@ -2,6 +2,12 @@
 
 This project compares two versions of the same fictional Faculty Development workshop-registration experience. Both versions are technically functional. The purpose is to examine how interface decisions can either create friction or support a user's goal.
 
+## Take the Self-Guided Experience
+
+**[Open Designing for the User →](https://jalee9.github.io/ux-design-microlearning/)**
+
+One link walks through the whole lesson at your own pace: the scenario, both live sites, the UX lens, a chance to write your own recommendation, a side-by-side look at the confirmation pages, a quick check on a new screen, and a behind-the-build section with the code, slides and AI acknowledgement. It works on phones and laptops, and takes about 8 minutes.
+
 ## Start with the Experience
 
 Before reading the code, open each version as a user.
@@ -133,6 +139,14 @@ ux-design-microlearning/
 │   │
 │   └── js/
 │       └── app.js
+│
+├── index.html            ← self-guided lesson (the shareable link)
+├── lesson/
+│   ├── css/
+│   │   └── lesson.css
+│   ├── js/
+│   │   └── lesson.js
+│   └── img/              ← screenshots used in the lesson
 │
 ├── presentation/
 │   ├── LEE_UX_Design_Microlearning_FacExcellence_Demo_FINAL.pptx
