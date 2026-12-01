@@ -83,6 +83,8 @@ Instead, selected interface decisions were changed because they directly affect 
 | Workshop information not repeated | Date, time, and delivery method displayed | Provides useful information at the point the user needs it |
 | `Continue` after registration | Clear next-step options | Helps the user understand what happens next |
 | Registration management not apparent | `Manage Registration` available | Anticipates a possible future user need |
+| Details page offers no way to register | `Register for This Workshop` on the details page | Lets a user act as soon as they decide to attend |
+| — | Updating details uses `Save Changes`, not `Complete Registration` | Matches the label to the user's goal and avoids worry about duplicate registrations |
 
 ---
 

@@ -52,11 +52,17 @@ This project was developed as both a UX microlearning experience and an instruct
 
 The presentation guides learners through an interactive comparison of the Original and Redesigned experiences and uses the live websites to explore user-centered design.
 
-### AI-Assisted Presentation Design
+### AI-Assisted Development
 
 [View the Presentation Development Prompt](./presentation/prompts.md)
 
-Microsoft Copilot in PowerPoint was used to support the initial visual design and layout of the presentation. The prompt and a brief explanation of how the AI-generated design was refined are included for transparency and as a reusable instructional resource.
+In the spirit of transparency, three AI tools supported this project:
+
+- **Microsoft Copilot in PowerPoint** was used to generate the initial visual design and layout of the presentation.
+- **Claude** (Anthropic) was used to help refine the presentation: organizing the lesson flow, developing the interactive and assessment activities, drafting speaker notes, and preparing slide visuals and screenshots.
+- **ChatGPT** (OpenAI) was used to help build the two demonstration websites.
+
+The instructor directed this work, reviewed and revised all AI-assisted content, and takes full responsibility for the final presentation and websites. The Copilot prompt and a brief explanation of how the AI-generated design was refined are included as a reusable instructional resource.
 
 ---
 ## The UX Lens
@@ -100,6 +106,7 @@ The redesign focuses on reducing the amount of interpretation required from the 
 ux-design-microlearning/
 │
 ├── original/
+│   ├── README.md
 │   ├── index.html
 │   ├── details.html
 │   ├── workshops.html
@@ -113,6 +120,7 @@ ux-design-microlearning/
 │       └── app.js
 │
 ├── redesigned/
+│   ├── README.md
 │   ├── index.html
 │   ├── details.html
 │   ├── workshops.html
@@ -126,6 +134,11 @@ ux-design-microlearning/
 │   └── js/
 │       └── app.js
 │
+├── presentation/
+│   ├── LEE_UX_Design_Microlearning_FacExcellence_Demo_FINAL.pptx
+│   └── prompts.md
+│
+├── LICENSE
 └── README.md
 ```
 
