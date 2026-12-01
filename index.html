@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Designing for the User | A Microlearning Experience in UX Design</title>
+  <meta name="description" content="A self-guided microlearning experience in UX design: use a real website, find the friction, and see how small design decisions change the experience.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230E2140%22/%3E%3Crect x=%227%22 y=%2219%22 width=%2218%22 height=%226%22 rx=%222%22 fill=%22%23E08B54%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="lesson/css/lesson.css">
+  <!-- This tiny script runs before the page draws. Adding a "js" class lets the CSS
+       hide reveal-on-answer content ONLY when JavaScript is available. Without
+       JavaScript, every answer stays visible, so no one is locked out of the lesson.
+       This approach is called progressive enhancement. -->
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#challenge">Skip to the lesson</a>
+
+  <!-- A slim, sticky bar shows where the user is. UX TEACHING NOTE: in a long,
+       self-paced experience, users should never have to wonder how far along they are. -->
+  <header class="topbar" aria-label="Lesson progress">
+    <div class="topbar-inner">
+      <a class="topbar-title" href="#top">Designing for the User</a>
+      <span class="topbar-chapter" id="current-chapter" aria-live="off">Introduction</span>
+    </div>
+    <div class="progress" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===================== INTRODUCTION ===================== -->
+    <section class="section dark hero" data-chapter="Introduction" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">A Microlearning Experience in UX Design</p>
+          <h1 id="hero-title">Designing for<br>the User</h1>
+          <p class="lede">A self-guided version of a short teaching demonstration. You'll use a real website as a rushed user, notice where it gets in your way, and see how a few design decisions change the experience.</p>
+          <p class="byline">Jennifer Lee &nbsp;·&nbsp; About 8 minutes</p>
+          <a class="btn btn-primary" href="#challenge">Start the experience <span aria-hidden="true">↓</span></a>
+        </div>
+
+        <aside class="path-card" aria-labelledby="outcomes-title">
+          <p class="eyebrow eyebrow-small" id="outcomes-title">What you'll be able to do</p>
+          <ol class="outcomes">
+            <li><strong>Identify</strong> a user's goal when interacting with a digital interface.</li>
+            <li><strong>Evaluate</strong> how well an interface supports that goal.</li>
+            <li><strong>Recommend</strong> a change that improves the user experience.</li>
+          </ol>
+          <p class="eyebrow eyebrow-small">Your path</p>
+          <ol class="path">
+            <li><a href="#challenge"><span>Experience it</span><small>Use a real site as a user</small></a></li>
+            <li><a href="#lens"><span>Analyze it</span><small>Apply the UX lens</small></a></li>
+            <li><a href="#your-turn"><span>Improve it</span><small>Recommend a change</small></a></li>
+            <li><a href="#apply"><span>Apply it</span><small>Try it on something new</small></a></li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== 1. THE CHALLENGE ===================== -->
+    <section class="section dark accent-left" id="challenge" data-chapter="1 · Your challenge" aria-labelledby="challenge-title">
+      <div class="container">
+        <p class="eyebrow">01 &nbsp;·&nbsp; Your challenge</p>
+        <h2 id="challenge-title" class="display">You still haven't registered for the professional development workshop.</h2>
+        <p class="lede">Josh just reminded you, and you're on your way to class.</p>
+        <div class="stat-grid">
+          <div class="stat"><p class="stat-value">Today</p><p class="stat-label">Registration closes</p></div>
+          <div class="stat"><p class="stat-value">2 Minutes</p><p class="stat-label">Before class starts</p></div>
+          <div class="stat"><p class="stat-value">1 Goal</p><p class="stat-label">Register for the workshop</p></div>
+        </div>
+        <a class="btn btn-primary" href="#original">Open the workshop page <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <!-- ===================== 2. ORIGINAL EXPERIENCE ===================== -->
+    <section class="section light" id="original" data-chapter="2 · The original site" aria-labelledby="original-title">
+      <div class="container">
+        <p class="eyebrow">02 &nbsp;·&nbsp; Original experience</p>
+        <h2 id="original-title">Which button gets you registered?</h2>
+        <p class="lede">Look at the page the way a rushed user would. Don't study it. Just decide.</p>
+
+        <div class="demo-layout">
+          <!-- The iframe shows the real, working original site. It is a live page, so
+               visitors can click through it exactly as they would on its own. -->
+          <figure class="browser">
+            <div class="browser-bar"><span class="dot" aria-hidden="true"></span><span class="browser-url">jalee9.github.io/ux-design-microlearning/original/</span></div>
+            <div class="frame-viewport"><iframe src="original/index.html" title="Live original workshop registration site" loading="lazy"></iframe></div>
+            <figcaption><a href="original/index.html" target="_blank" rel="noopener">Open the original site in a new tab <span aria-hidden="true">↗</span></a></figcaption>
+          </figure>
+
+          <div class="vote" data-vote>
+            <p class="vote-question" id="vote-q">Choose the button you'd tap:</p>
+            <div class="vote-options" role="group" aria-labelledby="vote-q">
+              <button type="button" class="choice" data-choice="learn">Learn More</button>
+              <button type="button" class="choice" data-choice="workshops">View Workshops</button>
+              <button type="button" class="choice" data-choice="continue">Continue</button>
+            </div>
+
+            <!-- UX TEACHING NOTE: feedback appears right where the user acted, and is
+                 announced to screen readers through aria-live. -->
+            <div class="reveal" data-reveal="vote" aria-live="polite" tabindex="-1">
+              <p class="feedback-verdict" data-feedback></p>
+              <p><strong>Continue</strong> is the one. But you had to <em>interpret</em> the label to find it, and all three buttons look equally important. That moment of interpreting is <strong>friction</strong>.</p>
+              <p>Behind “Continue” is a perfectly good registration form. The links work. The code works. The friction comes from the words and the visual hierarchy.</p>
+              <img src="lesson/img/original-home-ring.png" alt="The original workshop page with the Continue button circled. It sits beside Learn More and View Workshops, styled exactly the same." width="900" height="680">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. THE UX LENS ===================== -->
+    <section class="section white" id="lens" data-chapter="3 · The UX lens" aria-labelledby="lens-title">
+      <div class="container">
+        <p class="eyebrow">03 &nbsp;·&nbsp; The UX lens</p>
+        <h2 id="lens-title">Three questions to ask</h2>
+        <p class="lede">That moment of hesitation <em>is</em> user experience. UX isn't just whether a site works or looks nice. It's the experience someone has while trying to get something done.</p>
+        <div class="lens-grid">
+          <article class="lens-card">
+            <p class="lens-num">01</p>
+            <h3>Identify: What is the user trying to accomplish?</h3>
+            <p>Start with the user's goal, not the interface. Here: register for the workshop.</p>
+          </article>
+          <article class="lens-card">
+            <p class="lens-num">02</p>
+            <h3>Evaluate: Does the design support that goal?</h3>
+            <p>Look for clarity, and for friction. You found registration, but only after decoding “Continue.”</p>
+          </article>
+          <article class="lens-card">
+            <p class="lens-num">03</p>
+            <h3>Anticipate: What will the user need next?</h3>
+            <p>Reduce uncertainty about what happens next. Hold on to this one. It comes back soon.</p>
+          </article>
+        </div>
+        <p class="then"><span class="then-arrow">Then <span aria-hidden="true">→</span></span> <strong>Recommend:</strong> one change that removes friction or uncertainty.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 4. YOUR TURN ===================== -->
+    <section class="section dark" id="your-turn" data-chapter="4 · Your turn" aria-labelledby="turn-title">
+      <div class="container">
+        <p class="eyebrow">04 &nbsp;·&nbsp; Your turn</p>
+        <h2 id="turn-title" class="display">If you could change one thing on that page, what would it be?</h2>
+        <p class="lede">Finish these sentences. Your answers stay on this page and are not sent anywhere.</p>
+
+        <!-- Each textarea has a real <label>. Clicking the label focuses the field, and
+             screen readers announce the label when the field receives focus. -->
+        <form class="turn-form" id="turn-form">
+          <div class="turn-field">
+            <label for="identify"><span class="turn-step">Identify</span> The user wants to…</label>
+            <textarea id="identify" rows="2" placeholder="register for the workshop quickly"></textarea>
+          </div>
+          <div class="turn-field">
+            <label for="evaluate"><span class="turn-step">Evaluate</span> But the page…</label>
+            <textarea id="evaluate" rows="2"></textarea>
+          </div>
+          <div class="turn-field">
+            <label for="recommend"><span class="turn-step">Recommend</span> So I would change…</label>
+            <textarea id="recommend" rows="2"></textarea>
+          </div>
+          <div class="turn-actions">
+            <button type="submit" class="btn btn-primary">Compare with the redesign <span aria-hidden="true">↓</span></button>
+            <button type="button" class="btn btn-ghost" data-show-example aria-expanded="false" aria-controls="example-answer">See an example answer</button>
+          </div>
+        </form>
+        <div class="example reveal" id="example-answer" data-reveal="example">
+          <p>“The user wants to <strong>register quickly</strong>, but the page <strong>makes them interpret ‘Continue’ among three equal buttons</strong>, so I would change <strong>the label to ‘Register for This Workshop’ and make it the one button that stands out</strong>.”</p>
+          <p class="small">Ideas that go beyond the page count too. A direct registration link in the reminder email designs the whole experience, not just the screen.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 5. REDESIGNED EXPERIENCE ===================== -->
+    <section class="section light" id="redesign" data-chapter="5 · The redesign" aria-labelledby="redesign-title">
+      <div class="container">
+        <p class="eyebrow">05 &nbsp;·&nbsp; Redesigned experience</p>
+        <h2 id="redesign-title">Same task. What's different?</h2>
+        <p class="lede">Same goal: register for the workshop. Try it.</p>
+
+        <!-- Shown only if the visitor wrote a recommendation in chapter 4. -->
+        <div class="your-idea" id="your-idea" hidden>
+          <p class="eyebrow eyebrow-small">Your recommendation</p>
+          <p id="your-idea-text"></p>
+        </div>
+
+        <div class="demo-layout">
+          <figure class="browser">
+            <div class="browser-bar"><span class="dot" aria-hidden="true"></span><span class="browser-url">jalee9.github.io/ux-design-microlearning/redesigned/</span></div>
+            <div class="frame-viewport"><iframe src="redesigned/index.html" title="Live redesigned workshop registration site" loading="lazy"></iframe></div>
+            <figcaption><a href="redesigned/index.html" target="_blank" rel="noopener">Open the redesigned site in a new tab <span aria-hidden="true">↗</span></a></figcaption>
+          </figure>
+          <div class="points">
+            <div class="point">
+              <h3>A clear label</h3>
+              <p>“Register for This Workshop” describes both the goal and the result. Nothing to decode.</p>
+            </div>
+            <div class="point">
+              <h3>Visual hierarchy</h3>
+              <p>Registration is the primary action. The details link is clearly secondary.</p>
+            </div>
+            <div class="point point-quiet">
+              <p>Behind this button is essentially the <strong>same registration form</strong> as before. The code barely changed. The communication did.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="compare" aria-label="Side-by-side comparison of the two home pages">
+          <figure>
+            <figcaption><span class="tag tag-muted">Original</span></figcaption>
+            <img src="lesson/img/original-home-ring.png" alt="Original page: three equally styled buttons, with registration hidden behind Continue." width="900" height="680" loading="lazy">
+          </figure>
+          <figure>
+            <figcaption><span class="tag">Redesigned</span></figcaption>
+            <img src="lesson/img/redesigned-home-ring.png" alt="Redesigned page: one dark primary button reading Register for This Workshop, with a smaller text link for details." width="900" height="680" loading="lazy">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 6. ANTICIPATE ===================== -->
+    <section class="section dark" id="anticipate" data-chapter="6 · What happens next" aria-labelledby="anticipate-title">
+      <div class="container">
+        <p class="eyebrow">06 &nbsp;·&nbsp; Anticipate &nbsp;·&nbsp; What will the user need next?</p>
+        <h2 id="anticipate-title">After you click “Complete Registration”</h2>
+        <p class="lede">You're closing your laptop and heading to class. What do you still need to know?</p>
+
+        <!-- A segmented control built from real buttons with aria-pressed, so keyboard
+             and screen-reader users can switch versions too. -->
+        <div class="segmented" role="group" aria-label="Choose which confirmation page to view">
+          <button type="button" class="seg" data-version="original" aria-pressed="true">Original</button>
+          <button type="button" class="seg" data-version="redesigned" aria-pressed="false">Redesigned</button>
+        </div>
+
+        <div class="confirm-layout">
+          <figure class="browser browser-dark">
+            <div class="browser-bar"><span class="dot" aria-hidden="true"></span><span class="browser-url" id="confirm-url">…/original/confirmation</span></div>
+            <img id="confirm-img" src="lesson/img/original-confirmation.png" alt="Original confirmation page. Heading: Thank You! Text: Your request has been received. Additional information will be provided as appropriate. Reference FD-28491 and a Continue button." width="900" height="680">
+          </figure>
+
+          <div>
+            <p class="checklist-title" id="checklist-title">Does this page answer…</p>
+            <ul class="checklist" aria-labelledby="checklist-title" aria-live="polite">
+              <li data-original="no" data-redesigned="yes">Am I actually registered?</li>
+              <li data-original="no" data-redesigned="yes">When and where is it?</li>
+              <li data-original="no" data-redesigned="yes">How do I join?</li>
+              <li data-original="no" data-redesigned="yes">Will I get an email?</li>
+              <li data-original="no" data-redesigned="yes">Can I add it to my calendar?</li>
+              <li data-original="no" data-redesigned="yes">What if I need to change something?</li>
+            </ul>
+            <p class="confirm-note" data-note="original">The site worked. The registration went through. But “Your request has been received” leaves you wondering: <em>so… am I registered?</em> That's uncertainty.</p>
+            <p class="confirm-note" data-note="redesigned" hidden>A clear status, the details repeated, what email to expect, and the obvious next steps. The page anticipates your next need.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 7. APPLY THE LENS ===================== -->
+    <section class="section light" id="apply" data-chapter="7 · Apply the lens" aria-labelledby="apply-title">
+      <div class="container">
+        <p class="eyebrow">07 &nbsp;·&nbsp; Quick check &nbsp;·&nbsp; Apply the lens</p>
+        <h2 id="apply-title">An instructor entered grades</h2>
+        <p class="lede">New situation. It's the last day of the semester. An instructor entered final grades for CTI-110, clicked the button, and saw this. Then they told you: <em>“I'm done. Grades are in.”</em></p>
+
+        <div class="apply-layout">
+          <!-- This is plain HTML and CSS, not a screenshot, so it stays sharp and readable. -->
+          <div class="roster" role="img" aria-label="Grade roster screen for CTI-110. A green message reads: Changes saved. Last saved 4:52 PM. Two buttons: Back and Continue.">
+            <div class="roster-head">Grade Roster &nbsp;·&nbsp; CTI-110</div>
+            <div class="roster-body">
+              <p class="roster-saved"><span aria-hidden="true">✓</span> Changes saved.</p>
+              <p class="roster-meta">Last saved: 4:52 PM</p>
+              <div class="roster-actions"><span class="roster-btn">Back</span><span class="roster-btn">Continue</span></div>
+            </div>
+          </div>
+
+          <div class="vote" data-grade>
+            <p class="vote-question" id="grade-q">Are you confident those grades are submitted?</p>
+            <div class="vote-options" role="group" aria-labelledby="grade-q">
+              <button type="button" class="choice" data-choice="yes"><span aria-hidden="true">👍</span> Yes, they're submitted</button>
+              <button type="button" class="choice" data-choice="unsure"><span aria-hidden="true">🤔</span> I'm not sure</button>
+            </div>
+            <div class="reveal" data-reveal="grade" aria-live="polite" tabindex="-1">
+              <p class="feedback-verdict" data-feedback></p>
+              <ol class="lens-steps">
+                <li><strong>Identify:</strong> submit final grades before the deadline.</li>
+                <li><strong>Evaluate:</strong> “Saved” isn't “submitted.” Saved as a draft? Sent to the Registrar? And “Back” and “Continue” don't say what happens next.</li>
+                <li><strong>Recommend:</strong> a primary button labeled “Submit Final Grades,” a confirmation that states exactly what happened, and an email receipt.</li>
+              </ol>
+              <div class="roster roster-fixed" role="img" aria-label="Redesigned grade screen. Heading: Final grades submitted. Text: CTI-110 final grades were submitted to the Registrar at 4:52 PM. A receipt was emailed to you.">
+                <div class="roster-head">Grade Roster &nbsp;·&nbsp; CTI-110</div>
+                <div class="roster-body">
+                  <p class="roster-done"><span aria-hidden="true">✓</span> Final grades submitted</p>
+                  <p class="roster-meta">CTI-110 final grades were submitted to the Registrar at 4:52 PM. A receipt was emailed to you.</p>
+                </div>
+              </div>
+              <p class="small">And whose phone rings when grades are missing the next morning? Often, a department head's.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 8. TAKEAWAY ===================== -->
+    <section class="section dark accent-left" id="takeaway" data-chapter="8 · Takeaway" aria-labelledby="takeaway-title">
+      <div class="container">
+        <p class="eyebrow">08 &nbsp;·&nbsp; Takeaway</p>
+        <h2 id="takeaway-title" class="display">Good UX starts with the user.</h2>
+        <p class="lede">A website can work exactly as designed and still create a poor user experience.</p>
+        <p class="lede"><strong>Functional doesn't always mean human-centered.</strong></p>
+        <p class="closing-question">Where might a “Continue” button be hiding in your department?</p>
+      </div>
+    </section>
+
+    <!-- ===================== 9. BEHIND THE BUILD ===================== -->
+    <section class="section white" id="behind" data-chapter="9 · Behind the build" aria-labelledby="behind-title">
+      <div class="container">
+        <p class="eyebrow">09 &nbsp;·&nbsp; Behind the build</p>
+        <h2 id="behind-title">What's under the hood</h2>
+
+        <div class="about">
+          <p><strong>Jennifer Lee</strong> teaches web development. She created <em>Designing for the User</em> as her teaching demonstration for the Faculty Excellence Award on December 9, 2026, and built it to double as a resource for her students. The demonstration sites are commented throughout to explain both the code and the UX decisions behind it.</p>
+        </div>
+
+        <div class="link-grid">
+          <a class="link-card" href="original/index.html" target="_blank" rel="noopener">
+            <span class="link-kicker">Live site</span><span class="link-title">Original experience</span><span class="link-desc">Technically sound, with UX friction</span>
+          </a>
+          <a class="link-card" href="redesigned/index.html" target="_blank" rel="noopener">
+            <span class="link-kicker">Live site</span><span class="link-title">Redesigned experience</span><span class="link-desc">Same content, clearer communication</span>
+          </a>
+          <a class="link-card" href="https://github.com/jalee9/ux-design-microlearning" target="_blank" rel="noopener">
+            <span class="link-kicker">GitHub</span><span class="link-title">Source code</span><span class="link-desc">Commented HTML, CSS and JavaScript</span>
+          </a>
+          <a class="link-card" href="presentation/LEE_UX_Design_Microlearning_FacExcellence_Demo_FINAL.pptx">
+            <span class="link-kicker">Download</span><span class="link-title">Presentation slides</span><span class="link-desc">PowerPoint (.pptx)</span>
+          </a>
+        </div>
+
+        <h3 class="sub">What changed</h3>
+        <div class="table-wrap">
+          <table class="changes">
+            <thead><tr><th scope="col">UX decision</th><th scope="col">Original</th><th scope="col">Redesigned</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Primary action</th><td data-label="Original"><code>Continue</code></td><td data-label="Redesigned"><code>Register for This Workshop</code></td></tr>
+              <tr><th scope="row">Action hierarchy</th><td data-label="Original">Several actions with similar emphasis</td><td data-label="Redesigned">Registration is primary; details are secondary</td></tr>
+              <tr><th scope="row">Registration form</th><td data-label="Original">Clear and functional</td><td data-label="Redesigned">Intentionally kept very similar</td></tr>
+              <tr><th scope="row">Success message</th><td data-label="Original"><code>Thank You! Your request has been received.</code></td><td data-label="Redesigned"><code>You're registered!</code></td></tr>
+              <tr><th scope="row">Registration status</th><td data-label="Original">Ambiguous</td><td data-label="Redesigned">Explicitly confirmed</td></tr>
+              <tr><th scope="row">Details after registering</th><td data-label="Original">Not repeated</td><td data-label="Redesigned">Date, time and delivery method shown</td></tr>
+              <tr><th scope="row">Next step</th><td data-label="Original"><code>Continue</code></td><td data-label="Redesigned">Email expectation and <code>Add to Calendar</code></td></tr>
+              <tr><th scope="row">Changing a registration</th><td data-label="Original">Not apparent</td><td data-label="Redesigned"><code>Manage Registration</code> available</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="build-grid">
+          <div>
+            <h3 class="sub">How it was built</h3>
+            <ul class="plain-list">
+              <li>Plain HTML, CSS and JavaScript. No frameworks, no database, no build step.</li>
+              <li>Hosted free on GitHub Pages.</li>
+              <li>The original site is <strong>deliberately well coded</strong>: semantic HTML, labeled forms, working JavaScript. Its problems are design and content decisions, not bugs. Good code and good UX are related, but they are not the same thing.</li>
+              <li>Comments marked <em>UX Teaching Note</em> explain how specific interface decisions affect the user.</li>
+            </ul>
+          </div>
+          <aside class="ai-note" aria-labelledby="ai-title">
+            <p class="eyebrow eyebrow-small" id="ai-title">AI acknowledgement</p>
+            <p>In the spirit of transparency: Microsoft Copilot in PowerPoint generated the initial slide design. Claude, by Anthropic, helped refine the presentation (lesson flow, interactive and assessment activities, speaker notes and slide visuals) and helped build this self-guided page. ChatGPT, by OpenAI, helped build the two demonstration websites.</p>
+            <p>Jennifer directed this work, reviewed and revised all AI-assisted content, and takes full responsibility for the final result.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Designing for the User</strong> &nbsp;·&nbsp; A microlearning experience by Jennifer Lee</p>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <script src="lesson/js/lesson.js"></script>
+</body>
+</html>
