@@ -57,9 +57,20 @@ This process demonstrates one approach to using generative AI in instructional d
 
 > **Use AI to accelerate creation while keeping instructional judgment, context, and decision-making human-centered.**
 
+## Other AI Tools Used
+
+Copilot was not the only AI tool involved. As noted in the presentation's AI acknowledgement:
+
+- **Claude** (Anthropic) was used to help refine the presentation: organizing the lesson flow, developing the interactive and assessment activities, drafting speaker notes, and preparing slide visuals and screenshots.
+- **ChatGPT** (OpenAI) was used to help build the two demonstration websites.
+
+The instructor directed this work, reviewed and revised all AI-assisted content, and takes full responsibility for the final presentation and websites.
+
 ## Tools Used
 
 - **Microsoft Copilot in PowerPoint** — initial presentation design and layout
+- **Claude (Anthropic)** — lesson flow, interactive and assessment activities, speaker notes, and slide visuals
+- **ChatGPT (OpenAI)** — support building the Original and Redesigned demonstration websites
 - **GitHub / GitHub Pages** — source-code repository and hosting for the live UX demonstrations
 - **HTML, CSS, and JavaScript** — development of the Original and Redesigned user experiences
 
