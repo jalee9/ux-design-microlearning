@@ -48,7 +48,7 @@ This project was developed as both a UX microlearning experience and an instruct
 
 ### Presentation
 
-[View the PowerPoint Presentation](./presentation/Designing-for-the-User.pptx)
+[View the PowerPoint Presentation](./presentation/LEE_UX_Design_Microlearning_FacExcellence_Demo_FINAL.pptx)
 
 The presentation guides learners through an interactive comparison of the Original and Redesigned experiences and uses the live websites to explore user-centered design.
 
